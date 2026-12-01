@@ -1,37 +1,37 @@
 {
-  "data_date": "2026-11-26",
+  "data_date": "2026-11-27",
   "next_checkin": "2026-12-01",
-  "checkin_next_session": false,
+  "checkin_next_session": true,
   "market_filter_on": false,
   "backtest_passed": true,
   "picks": [],
   "holdings": [],
   "next_in_line": [
     {
+      "rank": 6,
+      "symbol": "BOSCHLTD"
+    },
+    {
       "rank": 7,
-      "symbol": "TECHM"
+      "symbol": "ICICIBANK"
     },
     {
       "rank": 8,
-      "symbol": "TVSMOTOR"
-    },
-    {
-      "rank": 9,
-      "symbol": "ZYDUSLIFE"
-    },
-    {
-      "rank": 10,
       "symbol": "ADANIPORTS"
     },
     {
-      "rank": 11,
+      "rank": 9,
       "symbol": "DLF"
+    },
+    {
+      "rank": 10,
+      "symbol": "TECHM"
     }
   ],
   "notes": [
-    "TMCV: only 257 sessions of history (since 2025-11-12), skipped (needs about a year of prices).",
-    "VAML: only 113 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
-    "Prices for 27 Nov are not available yet; this report uses 26 Nov.",
+    "TMCV: only 258 sessions of history (since 2025-11-12), skipped (needs about a year of prices).",
+    "VAML: only 114 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
+    "Prices for 30 Nov are not available yet; this report uses 27 Nov.",
     "No fundamentals file (fundamentals.csv). The quality filter was not applied: every stock shows fundamentals N/A.",
     "No data/results_calendar.csv: check each stock's results date on Kite before buying."
   ]
