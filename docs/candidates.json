@@ -1,5 +1,5 @@
 {
-  "data_date": "2026-12-01",
+  "data_date": "2026-12-02",
   "next_checkin": "2026-12-15",
   "checkin_next_session": false,
   "market_filter_on": false,
@@ -8,28 +8,28 @@
   "holdings": [],
   "next_in_line": [
     {
+      "rank": 6,
+      "symbol": "BOSCHLTD"
+    },
+    {
       "rank": 7,
-      "symbol": "TECHM"
-    },
-    {
-      "rank": 8,
-      "symbol": "DLF"
-    },
-    {
-      "rank": 9,
       "symbol": "ICICIBANK"
     },
     {
-      "rank": 10,
+      "rank": 8,
+      "symbol": "TECHM"
+    },
+    {
+      "rank": 9,
       "symbol": "ZYDUSLIFE"
     },
     {
-      "rank": 11,
-      "symbol": "ADANIPORTS"
+      "rank": 10,
+      "symbol": "DLF"
     }
   ],
   "notes": [
-    "VAML: only 116 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
+    "VAML: only 117 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
     "No fundamentals file (fundamentals.csv). The quality filter was not applied: every stock shows fundamentals N/A.",
     "No data/results_calendar.csv: check each stock's results date on Kite before buying."
   ]
