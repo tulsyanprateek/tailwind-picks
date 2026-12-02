@@ -1,48 +1,35 @@
 {
-  "data_date": "2026-11-30",
-  "next_checkin": "2026-12-01",
-  "checkin_next_session": true,
+  "data_date": "2026-12-01",
+  "next_checkin": "2026-12-15",
+  "checkin_next_session": false,
   "market_filter_on": false,
   "backtest_passed": true,
   "picks": [],
   "holdings": [],
   "next_in_line": [
     {
-      "rank": 6,
-      "symbol": "ICICIBANK"
-    },
-    {
       "rank": 7,
-      "symbol": "BOSCHLTD"
-    },
-    {
-      "rank": 8,
       "symbol": "TECHM"
     },
     {
+      "rank": 8,
+      "symbol": "DLF"
+    },
+    {
       "rank": 9,
-      "symbol": "ADANIPORTS"
+      "symbol": "ICICIBANK"
     },
     {
       "rank": 10,
       "symbol": "ZYDUSLIFE"
+    },
+    {
+      "rank": 11,
+      "symbol": "ADANIPORTS"
     }
   ],
   "notes": [
-    "TMCV: only 259 sessions of history (since 2025-11-12), skipped (needs about a year of prices).",
-    "VAML: only 115 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
-    "BAJAJ-AUTO: prices only up to 27 Nov 2026, left out of the ranking.",
-    "CHOLAFIN: prices only up to 27 Nov 2026, left out of the ranking.",
-    "CIPLA: prices only up to 27 Nov 2026, left out of the ranking.",
-    "DLF: prices only up to 27 Nov 2026, left out of the ranking.",
-    "EICHERMOT: prices only up to 27 Nov 2026, left out of the ranking.",
-    "GRASIM: prices only up to 27 Nov 2026, left out of the ranking.",
-    "MARUTI: prices only up to 27 Nov 2026, left out of the ranking.",
-    "NESTLEIND: prices only up to 27 Nov 2026, left out of the ranking.",
-    "SBILIFE: prices only up to 27 Nov 2026, left out of the ranking.",
-    "TITAN: prices only up to 27 Nov 2026, left out of the ranking.",
-    "TORNTPHARM: prices only up to 27 Nov 2026, left out of the ranking.",
-    "VEDL: prices only up to 27 Nov 2026, left out of the ranking.",
+    "VAML: only 116 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
     "No fundamentals file (fundamentals.csv). The quality filter was not applied: every stock shows fundamentals N/A.",
     "No data/results_calendar.csv: check each stock's results date on Kite before buying."
   ]
