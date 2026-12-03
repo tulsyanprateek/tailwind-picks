@@ -1,5 +1,5 @@
 {
-  "data_date": "2026-12-02",
+  "data_date": "2026-12-03",
   "next_checkin": "2026-12-15",
   "checkin_next_session": false,
   "market_filter_on": false,
@@ -13,23 +13,23 @@
     },
     {
       "rank": 7,
-      "symbol": "ICICIBANK"
+      "symbol": "TVSMOTOR"
     },
     {
       "rank": 8,
-      "symbol": "TECHM"
+      "symbol": "DLF"
     },
     {
       "rank": 9,
-      "symbol": "ZYDUSLIFE"
+      "symbol": "BSE"
     },
     {
       "rank": 10,
-      "symbol": "DLF"
+      "symbol": "ICICIBANK"
     }
   ],
   "notes": [
-    "VAML: only 117 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
+    "VAML: only 118 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
     "No fundamentals file (fundamentals.csv). The quality filter was not applied: every stock shows fundamentals N/A.",
     "No data/results_calendar.csv: check each stock's results date on Kite before buying."
   ]
