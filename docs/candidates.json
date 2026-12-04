@@ -30,6 +30,7 @@
   ],
   "notes": [
     "VAML: only 118 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
+    "Prices for 04 Dec are not available yet; this report uses 03 Dec.",
     "No fundamentals file (fundamentals.csv). The quality filter was not applied: every stock shows fundamentals N/A.",
     "No data/results_calendar.csv: check each stock's results date on Kite before buying."
   ]
