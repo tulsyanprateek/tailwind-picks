@@ -17,34 +17,20 @@
     },
     {
       "rank": 9,
-      "symbol": "BSE"
+      "symbol": "TVSMOTOR"
     },
     {
       "rank": 10,
-      "symbol": "TORNTPHARM"
+      "symbol": "DLF"
     },
     {
       "rank": 11,
-      "symbol": "HAL"
+      "symbol": "BSE"
     }
   ],
   "notes": [
     "VAML: only 120 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
-    "BRITANNIA: prices only up to 04 Dec 2026, left out of the ranking.",
-    "CHOLAFIN: prices only up to 04 Dec 2026, left out of the ranking.",
-    "CUMMINSIND: prices only up to 04 Dec 2026, left out of the ranking.",
-    "DLF: prices only up to 04 Dec 2026, left out of the ranking.",
-    "EICHERMOT: prices only up to 04 Dec 2026, left out of the ranking.",
-    "HDFCAMC: prices only up to 04 Dec 2026, left out of the ranking.",
-    "JINDALSTEL: prices only up to 04 Dec 2026, left out of the ranking.",
-    "MAXHEALTH: prices only up to 04 Dec 2026, left out of the ranking.",
-    "NESTLEIND: prices only up to 04 Dec 2026, left out of the ranking.",
-    "SIEMENS: prices only up to 04 Dec 2026, left out of the ranking.",
-    "SOLARINDS: prices only up to 04 Dec 2026, left out of the ranking.",
-    "TATACONSUM: prices only up to 04 Dec 2026, left out of the ranking.",
-    "TITAN: prices only up to 04 Dec 2026, left out of the ranking.",
-    "TVSMOTOR: prices only up to 04 Dec 2026, left out of the ranking.",
-    "ULTRACEMCO: prices only up to 04 Dec 2026, left out of the ranking.",
+    "Prices for 08 Dec are not available yet; this report uses 07 Dec.",
     "No fundamentals file (fundamentals.csv). The quality filter was not applied: every stock shows fundamentals N/A.",
     "No data/results_calendar.csv: check each stock's results date on Kite before buying."
   ]
