@@ -1,5 +1,5 @@
 {
-  "data_date": "2026-12-03",
+  "data_date": "2026-12-04",
   "next_checkin": "2026-12-15",
   "checkin_next_session": false,
   "market_filter_on": false,
@@ -8,29 +8,29 @@
   "holdings": [],
   "next_in_line": [
     {
-      "rank": 6,
-      "symbol": "BOSCHLTD"
-    },
-    {
       "rank": 7,
-      "symbol": "TVSMOTOR"
+      "symbol": "TECHM"
     },
     {
       "rank": 8,
-      "symbol": "DLF"
+      "symbol": "TVSMOTOR"
     },
     {
       "rank": 9,
-      "symbol": "BSE"
+      "symbol": "MOTHERSON"
     },
     {
       "rank": 10,
       "symbol": "ICICIBANK"
+    },
+    {
+      "rank": 11,
+      "symbol": "BSE"
     }
   ],
   "notes": [
-    "VAML: only 118 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
-    "Prices for 04 Dec are not available yet; this report uses 03 Dec.",
+    "VAML: only 119 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
+    "Prices for 07 Dec are not available yet; this report uses 04 Dec.",
     "No fundamentals file (fundamentals.csv). The quality filter was not applied: every stock shows fundamentals N/A.",
     "No data/results_calendar.csv: check each stock's results date on Kite before buying."
   ]
