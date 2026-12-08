@@ -1,5 +1,5 @@
 {
-  "data_date": "2026-12-04",
+  "data_date": "2026-12-07",
   "next_checkin": "2026-12-15",
   "checkin_next_session": false,
   "market_filter_on": false,
@@ -9,28 +9,42 @@
   "next_in_line": [
     {
       "rank": 7,
-      "symbol": "TECHM"
-    },
-    {
-      "rank": 8,
-      "symbol": "TVSMOTOR"
-    },
-    {
-      "rank": 9,
       "symbol": "MOTHERSON"
     },
     {
-      "rank": 10,
+      "rank": 8,
       "symbol": "ICICIBANK"
     },
     {
-      "rank": 11,
+      "rank": 9,
       "symbol": "BSE"
+    },
+    {
+      "rank": 10,
+      "symbol": "TORNTPHARM"
+    },
+    {
+      "rank": 11,
+      "symbol": "HAL"
     }
   ],
   "notes": [
-    "VAML: only 119 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
-    "Prices for 07 Dec are not available yet; this report uses 04 Dec.",
+    "VAML: only 120 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
+    "BRITANNIA: prices only up to 04 Dec 2026, left out of the ranking.",
+    "CHOLAFIN: prices only up to 04 Dec 2026, left out of the ranking.",
+    "CUMMINSIND: prices only up to 04 Dec 2026, left out of the ranking.",
+    "DLF: prices only up to 04 Dec 2026, left out of the ranking.",
+    "EICHERMOT: prices only up to 04 Dec 2026, left out of the ranking.",
+    "HDFCAMC: prices only up to 04 Dec 2026, left out of the ranking.",
+    "JINDALSTEL: prices only up to 04 Dec 2026, left out of the ranking.",
+    "MAXHEALTH: prices only up to 04 Dec 2026, left out of the ranking.",
+    "NESTLEIND: prices only up to 04 Dec 2026, left out of the ranking.",
+    "SIEMENS: prices only up to 04 Dec 2026, left out of the ranking.",
+    "SOLARINDS: prices only up to 04 Dec 2026, left out of the ranking.",
+    "TATACONSUM: prices only up to 04 Dec 2026, left out of the ranking.",
+    "TITAN: prices only up to 04 Dec 2026, left out of the ranking.",
+    "TVSMOTOR: prices only up to 04 Dec 2026, left out of the ranking.",
+    "ULTRACEMCO: prices only up to 04 Dec 2026, left out of the ranking.",
     "No fundamentals file (fundamentals.csv). The quality filter was not applied: every stock shows fundamentals N/A.",
     "No data/results_calendar.csv: check each stock's results date on Kite before buying."
   ]
