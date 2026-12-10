@@ -1,36 +1,157 @@
 {
-  "data_date": "2026-12-07",
+  "data_date": "2026-12-08",
   "next_checkin": "2026-12-15",
   "checkin_next_session": false,
-  "market_filter_on": false,
+  "market_filter_on": true,
   "backtest_passed": true,
-  "picks": [],
+  "picks": [
+    {
+      "symbol": "DIVISLAB",
+      "company": "Divi's Laboratories Ltd.",
+      "rank": 1,
+      "qty": 1,
+      "limit_price": 12959.0,
+      "stop_loss": 10799.0,
+      "gtt_stop_limit": 10691.0,
+      "target": null,
+      "last_close": 12705.0,
+      "position_value": 12705.0,
+      "loss_if_stopped": 1906.0,
+      "round_trip_cost": 69.61,
+      "momentum_percentile": 100.0,
+      "fundamentals": "N/A",
+      "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
+      "results": "Check results date on Kite",
+      "filters": {
+        "Nifty 50 uptrend (market filter)": true,
+        "Stock in a healthy uptrend (trend template)": true,
+        "Momentum in the top 30%": true,
+        "Quality filter: N/A": false
+      }
+    },
+    {
+      "symbol": "PNB",
+      "company": "Punjab National Bank",
+      "rank": 3,
+      "qty": 130,
+      "limit_price": 153.1,
+      "stop_loss": 127.6,
+      "gtt_stop_limit": 126.3,
+      "target": null,
+      "last_close": 150.10000610351562,
+      "position_value": 19513.0,
+      "loss_if_stopped": 2925.0,
+      "round_trip_cost": 98.37,
+      "momentum_percentile": 98.0,
+      "fundamentals": "N/A",
+      "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
+      "results": "Check results date on Kite",
+      "filters": {
+        "Nifty 50 uptrend (market filter)": true,
+        "Stock in a healthy uptrend (trend template)": true,
+        "Momentum in the top 30%": true,
+        "Quality filter: N/A": false
+      }
+    },
+    {
+      "symbol": "ETERNAL",
+      "company": "Eternal Ltd.",
+      "rank": 4,
+      "qty": 51,
+      "limit_price": 386.95,
+      "stop_loss": 322.5,
+      "gtt_stop_limit": 319.25,
+      "target": null,
+      "last_close": 379.3999938964844,
+      "position_value": 19349.4,
+      "loss_if_stopped": 2901.9,
+      "round_trip_cost": 97.68,
+      "momentum_percentile": 96.0,
+      "fundamentals": "N/A",
+      "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
+      "results": "Check results date on Kite",
+      "filters": {
+        "Nifty 50 uptrend (market filter)": true,
+        "Stock in a healthy uptrend (trend template)": true,
+        "Momentum in the top 30%": true,
+        "Quality filter: N/A": false
+      }
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "company": "Kotak Mahindra Bank Ltd.",
+      "rank": 5,
+      "qty": 37,
+      "limit_price": 529.15,
+      "stop_loss": 441.0,
+      "gtt_stop_limit": 436.55,
+      "target": null,
+      "last_close": 518.7999877929688,
+      "position_value": 19195.6,
+      "loss_if_stopped": 2878.6,
+      "round_trip_cost": 97.03,
+      "momentum_percentile": 94.9,
+      "fundamentals": "N/A",
+      "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
+      "results": "Check results date on Kite",
+      "filters": {
+        "Nifty 50 uptrend (market filter)": true,
+        "Stock in a healthy uptrend (trend template)": true,
+        "Momentum in the top 30%": true,
+        "Quality filter: N/A": false
+      }
+    },
+    {
+      "symbol": "TECHM",
+      "company": "Tech Mahindra Ltd.",
+      "rank": 6,
+      "qty": 20,
+      "limit_price": 977.6,
+      "stop_loss": 814.7,
+      "gtt_stop_limit": 806.55,
+      "target": null,
+      "last_close": 958.4500122070312,
+      "position_value": 19169.0,
+      "loss_if_stopped": 2875.0,
+      "round_trip_cost": 96.92,
+      "momentum_percentile": 93.9,
+      "fundamentals": "N/A",
+      "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
+      "results": "Check results date on Kite",
+      "filters": {
+        "Nifty 50 uptrend (market filter)": true,
+        "Stock in a healthy uptrend (trend template)": true,
+        "Momentum in the top 30%": true,
+        "Quality filter: N/A": false
+      }
+    }
+  ],
   "holdings": [],
   "next_in_line": [
     {
       "rank": 7,
-      "symbol": "MOTHERSON"
-    },
-    {
-      "rank": 8,
-      "symbol": "ICICIBANK"
-    },
-    {
-      "rank": 9,
-      "symbol": "TVSMOTOR"
-    },
-    {
-      "rank": 10,
       "symbol": "DLF"
     },
     {
-      "rank": 11,
+      "rank": 8,
       "symbol": "BSE"
+    },
+    {
+      "rank": 9,
+      "symbol": "ICICIBANK"
+    },
+    {
+      "rank": 10,
+      "symbol": "MOTHERSON"
+    },
+    {
+      "rank": 11,
+      "symbol": "HAL"
     }
   ],
   "notes": [
-    "VAML: only 120 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
-    "Prices for 08 Dec are not available yet; this report uses 07 Dec.",
+    "VAML: only 121 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
+    "Prices for 09 Dec are not available yet; this report uses 08 Dec.",
     "No fundamentals file (fundamentals.csv). The quality filter was not applied: every stock shows fundamentals N/A.",
     "No data/results_calendar.csv: check each stock's results date on Kite before buying."
   ]
