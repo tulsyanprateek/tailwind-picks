@@ -1,14 +1,14 @@
 {
   "passed": true,
   "reasons": [],
-  "generated": "2026-12-10T10:04:41+05:30",
+  "generated": "2026-12-11T09:51:53+05:30",
   "oos_expectancy_inr": 2317.463078086082,
   "oos_expectancy_r": 0.47394331224918973,
-  "oos_cagr": 26.741781372457908,
+  "oos_cagr": 26.727934516281525,
   "oos_max_dd_pct": -26.36294649010137,
-  "nifty_oos_cagr": 10.941340830324119,
+  "nifty_oos_cagr": 10.759849600199779,
   "nifty_oos_max_dd_pct": -17.22975608467007,
-  "data_end": "2026-12-09",
+  "data_end": "2026-12-10",
   "equity_weekly": {
     "t": [
       "2014-01-03",
@@ -2042,7 +2042,7 @@
       414724,
       411615,
       413089,
-      417340
+      413420
     ]
   },
   "interval_check": [
@@ -2085,13 +2085,13 @@
     "avg_win_pct": 25.38949981637473,
     "avg_loss_pct": -7.138393969478625,
     "avg_hold_days": 55.08455882352941,
-    "pct_time_in_cash": 35.067376997806335,
-    "full_cagr": 20.85919920587427,
+    "pct_time_in_cash": 35.08771929824561,
+    "full_cagr": 20.854354295543875,
     "full_max_dd_pct": -33.73761884046461,
-    "nifty_full_cagr": 11.67990082784951,
+    "nifty_full_cagr": 11.595839226706573,
     "nifty_full_max_dd_pct": -38.439852452742095,
     "final_value": 1159841.7641646117,
-    "nifty_final_value": 417340.0419043687,
+    "nifty_final_value": 413419.5385496254,
     "start": "2014"
   }
 }
