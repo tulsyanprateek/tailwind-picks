@@ -42,7 +42,7 @@
       "position_value": 19502.22,
       "loss_if_stopped": 2925.72,
       "round_trip_cost": 98.32,
-      "momentum_percentile": 97.4,
+      "momentum_percentile": 98.0,
       "fundamentals": "N/A",
       "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
       "results": "Check results date on Kite",
@@ -66,7 +66,7 @@
       "position_value": 19519.2,
       "loss_if_stopped": 2928.0,
       "round_trip_cost": 98.39,
-      "momentum_percentile": 96.1,
+      "momentum_percentile": 97.0,
       "fundamentals": "N/A",
       "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
       "results": "Check results date on Kite",
@@ -90,7 +90,7 @@
       "position_value": 19380.0,
       "loss_if_stopped": 2907.0,
       "round_trip_cost": 97.81,
-      "momentum_percentile": 94.8,
+      "momentum_percentile": 96.0,
       "fundamentals": "N/A",
       "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
       "results": "Check results date on Kite",
@@ -114,7 +114,7 @@
       "position_value": 16156.0,
       "loss_if_stopped": 2423.2,
       "round_trip_cost": 84.19,
-      "momentum_percentile": 93.5,
+      "momentum_percentile": 94.9,
       "fundamentals": "N/A",
       "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
       "results": "Check results date on Kite",
@@ -142,37 +142,16 @@
     },
     {
       "rank": 10,
-      "symbol": "MOTHERSON"
+      "symbol": "DLF"
     },
     {
       "rank": 11,
-      "symbol": "ADANIPORTS"
+      "symbol": "MOTHERSON"
     }
   ],
   "notes": [
     "VAML: only 123 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
-    "APOLLOHOSP: prices only up to 09 Dec 2026, left out of the ranking.",
-    "BAJAJ-AUTO: prices only up to 09 Dec 2026, left out of the ranking.",
-    "BAJAJFINSV: prices only up to 09 Dec 2026, left out of the ranking.",
-    "BAJAJHLDNG: prices only up to 09 Dec 2026, left out of the ranking.",
-    "BAJFINANCE: prices only up to 09 Dec 2026, left out of the ranking.",
-    "BPCL: prices only up to 09 Dec 2026, left out of the ranking.",
-    "BRITANNIA: prices only up to 09 Dec 2026, left out of the ranking.",
-    "CHOLAFIN: prices only up to 09 Dec 2026, left out of the ranking.",
-    "CIPLA: prices only up to 09 Dec 2026, left out of the ranking.",
-    "DLF: prices only up to 09 Dec 2026, left out of the ranking.",
-    "HDFCLIFE: prices only up to 09 Dec 2026, left out of the ranking.",
-    "HINDALCO: prices only up to 09 Dec 2026, left out of the ranking.",
-    "HINDUNILVR: prices only up to 09 Dec 2026, left out of the ranking.",
-    "JINDALSTEL: prices only up to 09 Dec 2026, left out of the ranking.",
-    "LT: prices only up to 09 Dec 2026, left out of the ranking.",
-    "LTM: prices only up to 09 Dec 2026, left out of the ranking.",
-    "POLYCAB: prices only up to 09 Dec 2026, left out of the ranking.",
-    "SIEMENS: prices only up to 09 Dec 2026, left out of the ranking.",
-    "TECHM: prices only up to 09 Dec 2026, left out of the ranking.",
-    "TITAN: prices only up to 09 Dec 2026, left out of the ranking.",
-    "TORNTPHARM: prices only up to 09 Dec 2026, left out of the ranking.",
-    "ULTRACEMCO: prices only up to 09 Dec 2026, left out of the ranking.",
+    "Prices for 11 Dec are not available yet; this report uses 10 Dec.",
     "No fundamentals file (fundamentals.csv). The quality filter was not applied: every stock shows fundamentals N/A.",
     "No data/results_calendar.csv: check each stock's results date on Kite before buying."
   ]
