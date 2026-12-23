@@ -17,7 +17,7 @@ You need Python 3.11 or newer.
 ### Windows
 
 ```bat
-cd D:\claude_code\stock_screener
+cd D:\claude_code\tailwind_picks
 py -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
@@ -26,7 +26,7 @@ pip install -r requirements.txt
 ### Mac
 
 ```bash
-cd ~/stock_screener
+cd ~/tailwind_picks
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
