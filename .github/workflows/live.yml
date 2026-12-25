@@ -1,20 +1,19 @@
-# Live prices for the Tailwind Picks dashboard.
-# One job loops through the trading day, fetching prices every 5 minutes and saving them
-# to the "live" branch (a single commit, replaced each time, so the main history stays clean).
-# Several start times are listed because GitHub can start scheduled jobs late; only one job
-# runs at a time and a late one simply takes over.
+# Live prices for the Tailwind Picks dashboard, then the evening update.
+# GitHub starts scheduled jobs hours late (4 to 8 hours seen in December 2026), so start times
+# are spread through the night: whichever job starts before the market opens waits for it.
+# It fetches prices every 5 minutes, saves them to the "live" branch (one commit, replaced each
+# time), and when the market closes it starts the daily update itself, so that is on time too.
 name: Tailwind Picks live prices
 
 on:
   schedule:
-    - cron: "38 3 * * 1-5"    # 9:08 am IST
-    - cron: "23 5 * * 1-5"    # 10:53 am IST (backup / takeover)
-    - cron: "8 7 * * 1-5"     # 12:38 pm IST (backup / takeover)
-    - cron: "53 8 * * 1-5"    # 2:23 pm IST (backup / takeover)
+    - cron: "37 18,20,22 * * 0-4"      # 12:07, 2:07 and 4:07 am IST, Monday to Friday
+    - cron: "37 0,2,4,6,8 * * 1-5"     # 6:07 am to 2:07 pm IST (backup / takeover)
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write               # to start the daily update after the close
 
 concurrency:
   group: tailwind-picks-live
@@ -50,10 +49,18 @@ jobs:
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Live prices"
             git -C /tmp/live push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live
           }
-          # Run from now until 3:40 pm IST, at most 5.5 hours (a later scheduled job takes over).
-          for i in $(seq 1 66); do
-            now=$((10#$(date +%H%M)))
-            if [ "$now" -lt 905 ] || [ "$now" -gt 1540 ]; then echo "Outside market hours ($now IST)"; break; fi
+          mins() { echo $(( 10#$(date +%H) * 60 + 10#$(date +%M) )); }
+          START=$(date +%s)
+          now=$(mins)
+          if [ "$(date +%u)" -gt 5 ] || [ "$now" -gt 940 ]; then echo "Market closed"; exit 0; fi
+          # Too early to wait for the 9:05 am start within one job: a later job will do it.
+          if [ "$now" -lt 285 ]; then echo "Too early, leaving it to a later start"; exit 0; fi
+          while [ "$(mins)" -lt 545 ]; do sleep 60; done
+          # Until 3:40 pm IST, or 5.5 hours of job time (the next queued job then takes over).
+          while [ "$(mins)" -le 940 ]; do
+            if [ $(( $(date +%s) - START )) -gt 19800 ]; then echo "Handing over"; exit 0; fi
             python live.py && push_live || echo "Update failed, will retry"
             sleep 290
           done
+          while [ "$(mins)" -lt 955 ]; do sleep 30; done
+          gh workflow run daily.yml --repo "$GITHUB_REPOSITORY" --ref main
