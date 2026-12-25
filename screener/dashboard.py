@@ -1,13 +1,15 @@
 """Tailwind Picks dashboard: one simple scrolling page (approved wireframe).
 
-1 header  2 today's answer  3 market card  4 stock cards (top 5)
-5 rest of the Top 10  6 does it work?  7 disclaimer (page footer)
+1 header  2 today's answer  3 amount, Safe Basket, stocks or wait
+4 stock cards (top 5) and market card  5 rest of the Top 10  6 does it work?  7 disclaimer (page footer)
 """
 from __future__ import annotations
 
 import json
 import math
+import re
 
+from .basket_view import BASKET_CSS, start_js, start_section
 from .charts import LIB_URL
 from .html_common import esc, page
 from .live_js import LIVE_CSS, LIVE_JS
@@ -38,7 +40,7 @@ background:var(--panel2);border:1px solid var(--line);color:#d5dbe6}
 overflow:hidden;font:800 13px Inter;color:#0b1020}
 .logo2 img{position:absolute;inset:5px;width:30px;height:30px;object-fit:contain}
 .sname{flex:1;min-width:0}.sname b{display:block;font-family:"Space Grotesk";font-size:19px;line-height:1.1}
-.sname span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sname span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
 .px2{text-align:right}.px2 b{display:block;font-size:16px;font-weight:700}.px2 span{font-size:12px;font-weight:600}
 .up{color:var(--green)}.dn{color:var(--red)}
 .vd{flex:none;font:700 13px "Space Grotesk";padding:6px 11px;border-radius:8px;letter-spacing:.04em}
@@ -71,8 +73,7 @@ pre.order{background:#000;border:1px solid var(--line);border-radius:10px;paddin
 .list{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .row{display:grid;grid-template-columns:28px minmax(0,1fr) auto 64px 56px;gap:10px;align-items:center;padding:10px 14px;
 border-bottom:1px solid var(--line);font-size:13.5px}.row:last-child{border-bottom:0}
-.row .r{color:var(--muted);font-weight:700}.row .nm b{display:block}.row .nm span{font-size:11.5px;color:var(--muted);white-space:nowrap;
-overflow:hidden;text-overflow:ellipsis;display:block}.row .p{text-align:right;font-weight:600}.row .c{text-align:right;font-weight:600}
+.row .r{color:var(--muted);font-weight:700}.row .nm b{display:block}.row .nm span{font-size:11.5px;color:var(--muted);display:block}.row .p{text-align:right;font-weight:600}.row .c{text-align:right;font-weight:600}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .nums>div{background:var(--panel2);border-radius:10px;padding:10px}.nums b{display:block;font:700 20px "Space Grotesk"}
 .nums span{font-size:11.5px;color:var(--muted)}
@@ -144,7 +145,11 @@ def _rows(rows) -> str:
         f'<td><span class="sig {esc(s)}">{esc(s)}</span></td></tr>' for n, r, s, h in rows) + "</table>"
 
 
-def stock_card(w, d: dict, pick, market_on: bool) -> str:
+def _day(d) -> str:
+    return f"{d:%a} {d.day} {d:%b}"
+
+
+def stock_card(w, d: dict, pick, market_on: bool, buyable: bool = True) -> str:
     last, chg = _last_chg(d.get("c", []))
     lv = w.levels or {}
     sid = esc(w.symbol)
@@ -155,17 +160,22 @@ def stock_card(w, d: dict, pick, market_on: bool) -> str:
     else:
         aim = '<div><div class="l">Target</div><div class="v">N/A</div></div>'
     qty = lv.get("qty", 0)
-    if qty:
-        qty_txt = (("If the market turns strong: " if not market_on else "")
-                   + f'buy {qty} share{"" if qty == 1 else "s"} (about {inr(lv.get("amount", 0))}). Sell if it hits the stop loss, '
-                     'drops out of the Top 10, or the market turns weak on a check-in day.')
-    else:
-        qty_txt = "One share costs more than your per-stock amount, so skip it."
+    tail = ("Sell if it hits the stop loss. On a check-in day, also sell if it is out of the Top 10 "
+            "or the market is weak.")
+    pre = "" if market_on else "If the market turns strong: "
+    if not buyable:
+        qty_html = f'<div class="qty">Not for new buying. {esc(tail)}</div>'
+    else:      # the browser rewrites this line for the amount typed at the top
+        qty_txt = (f'{pre}{"buy" if pre else "Buy"} {qty} share{"" if qty == 1 else "s"} (about {inr(lv.get("amount", 0))}). {tail}'
+                   if qty else "One share costs more than your amount for each stock, so skip it.")
+        qty_html = (f'<div class="qty" data-buy="{sid}" data-limit="{lv.get("buy") or 0}" data-last="{lv.get("close") or 0}" '
+                    f'data-pre="{pre}" data-tail="{esc(tail)}">{esc(qty_txt)}</div>')
     rules_buy = sum(1 for r in w.signals if r[2] == "BUY")
     order = ""
     if pick is not None:
-        order = (f'<pre class="order" id="o-{sid}">{esc(pick.order_text)}</pre>'
-                 f'<button onclick="copyText(\'o-{sid}\',this)">Copy Kite order</button><span class="copied"></span>')
+        text = re.sub(r"\bQty (\d+)", rf'Qty <span data-oq="{sid}">\1</span>', esc(pick.order_text))
+        order = (f'<div data-order="{sid}"><pre class="order" id="o-{sid}">{text}</pre>'
+                 f'<button onclick="copyText(\'o-{sid}\',this)">Copy Kite order</button><span class="copied"></span></div>')
     about = ((f'<div class="muted2" style="margin-top:12px">{esc(w.meta)}</div>' if w.meta else "")
              + (f'<p class="about">{esc(w.about)} <span class="muted2">(Yahoo Finance)</span></p>' if w.about else ""))
     chg_cls = "up" if chg >= 0 else "dn"
@@ -185,7 +195,7 @@ def stock_card(w, d: dict, pick, market_on: bool) -> str:
   </div>
   <div class="strip"><span>Rules <b>{rules_buy}/{len(w.signals)}</b></span><span>Indicators <b>{w.second_agree}/{len(w.second)}</b></span>
   <span>Rank <b>#{w.rank}</b></span><span>{esc(HINT.get(w.overall, ""))}</span></div>
-  <div class="qty">{esc(qty_txt)}</div>
+  {qty_html}
   <details class="more"><summary>Show details</summary>
     <div class="muted2" style="margin-top:10px">Tailwind Picks rules (these decide the signal)</div>{_rows(w.signals)}
     <div class="muted2">Second-opinion indicators (for checking only)</div>{_rows(w.second)}
@@ -210,29 +220,30 @@ def build_dashboard_html(ctx: dict, cfg: dict) -> str:
 
     # 2. today's answer
     if failed:
-        big, tone, why = "Do not trade this", "red", "The 12-year test shows no edge since 2021."
+        big, tone, why = "Do not buy the stocks", "red", "The 12-year test shows no edge since 2021."
     elif not regime_on:
-        big, tone = "Don't buy now", "red"
-        if tomorrow:
-            why = "The overall market is weak. Tomorrow, sell stocks you bought with Tailwind Picks and keep the money aside."
+        if ctx.get("basket"):
+            big, tone = "Safe Basket only today", "blue"
+            why = f"The market is weak, so no stocks. Already own our stocks? Sell them on {_day(checkin_day)}."
         else:
-            why = ("The overall market is weak, so keep your money aside. If you own stocks from Tailwind Picks, "
-                   f"sell them on {checkin_day:%a %d %b}.")
+            big, tone = "Don't buy stocks now", "red"
+            why = f"The market is weak, so keep your money aside. Already own our stocks? Sell them on {_day(checkin_day)}."
     elif tomorrow:
-        big, tone = "Action tomorrow", "blue"
+        big, tone = f"Check-in on {_day(checkin_day)}", "blue"
         sells = [h.symbol for h in holdings if h.action == "SELL"]
-        parts = (["Sell " + ", ".join(sells)] if sells else []) + (
-            ["Buy " + ", ".join(f"{p.symbol} ({p.qty})" for p in picks)] if picks else [])
-        if not holdings:
-            parts.append(f"Sell anything not in the Top {keep_n}")
-        why = f"Before 9:15 am on {checkin_day:%a %d %b}: " + ". ".join(parts) + "."
+        first = "Sell " + ", ".join(sells) if sells else "Hold what you own" if holdings else \
+            f"Sell any of our stocks that left the Top {keep_n}"
+        why = f"{first}. Then buy from the Top {n_hold} until you own {n_hold}. New here? You can buy too."
+    elif rows:
+        big, tone, why = "You can buy today", "green", f"Already own our stocks? Hold them until {_day(checkin_day)}."
     else:
-        big, tone, why = "Hold, no action today", "green", "Your stop losses on Kite work on their own."
+        big, tone, why = "No stocks to buy today", "blue", f"Already own our stocks? Hold them until {_day(checkin_day)}."
     fn = ctx.get("funnel")
     scan_txt = f'<span class="chip">{fn["scanned"]} scanned, {fn["both"]} qualify</span>' if fn else ""
-    answer = (f'<div class="answer {tone}"><div class="big">{esc(big)}</div><p>{esc(why)}</p><div class="chips">'
+    today_id = ' id="today"' if big == "You can buy today" else ""
+    answer = (f'<div class="answer {tone}"><div class="big"{today_id}>{esc(big)}</div><p>{esc(why)}</p><div class="chips">'
               f'<span class="chip"><i class="dot {"g" if regime_on else "r"}"></i>Market {"strong" if regime_on else "weak"}</span>'
-              f'<span class="chip">Next check-in {checkin_day:%a %d %b}</span><span class="chip">Signals from {data_day:%d %b} close</span>'
+              f'<span class="chip">Next check-in {_day(checkin_day)}</span><span class="chip">Signals from {data_day.day} {data_day:%b} close</span>'
               f'{scan_txt}</div></div>')
     banner = ""
     if failed:
@@ -262,14 +273,14 @@ def build_dashboard_html(ctx: dict, cfg: dict) -> str:
     # 4. stock cards (top 5) and 5. rest of the Top 10
     top, rest = rows[:n_hold], rows[n_hold:]
     if regime_on:
-        title = "Buy list" if tomorrow else "Top 5 right now"
+        title = "Prices and stop losses"
     else:
-        title = "Top 5 to watch (not buying yet)"
+        title = f"Top {n_hold} to watch (not buying yet)"
     cards = "".join(stock_card(w, charts[w.symbol], pick_map.get(w.symbol), regime_on) for w in top) \
         or '<p class="muted2">No stocks qualify today.</p>'
     rest_html = ""
     if rest:
-        rest_cards = "".join(stock_card(w, charts[w.symbol], pick_map.get(w.symbol), regime_on) for w in rest)
+        rest_cards = "".join(stock_card(w, charts[w.symbol], None, regime_on, buyable=False) for w in rest)
         rest_html = (f'<div class="sec">Rest of the Top {keep_n}</div><p class="muted2" style="margin:-4px 0 10px">'
                      f'Not for new buying. Own one of these? Keep it. Not in the Top {keep_n} on a check-in day? Sell it.</p>'
                      f'<div class="grid">{rest_cards}</div>')
@@ -308,9 +319,12 @@ def build_dashboard_html(ctx: dict, cfg: dict) -> str:
     fresh = ('<div class="fresh" id="fresh"><i class="fdot"></i><div class="ftxt"><b id="fresh-a">Checking for the latest prices...</b>'
              f'<span>Signals updated {ctx["generated"]:%d %b, %I:%M %p} IST. They change only after the market closes.</span></div>'
              '<button class="fbtn" onclick="location.replace(location.pathname+&quot;?v=&quot;+Date.now())">Refresh</button></div>')
-    body = (f'<div class="page">{fresh}{answer}{banner}'
-            + (f'<div class="sec">The market</div>{market}' if market else "")
-            + f'<div class="sec">{esc(title)}</div><div class="grid">{cards}</div>{rest_html}{hold}{proof}{notes_html}'
+    start = start_section(ctx, cfg, [w.symbol for w in top])
+    market_html = f'<div class="sec">The market</div>{market}' if market else ""
+    top_html = f'<div class="sec">{esc(title)}</div><div class="grid">{cards}</div>'
+    # Weak market: say why first. Strong market: the stocks to buy first.
+    middle = top_html + market_html if regime_on else market_html + top_html
+    body = (f'<div class="page">{fresh}{answer}{banner}{start}{middle}{rest_html}{hold}{proof}{notes_html}'
             f'<div class="muted2" style="margin-top:10px">Updated {ctx["generated"]:%d %b %Y, %I:%M %p} IST</div></div>')
 
     app = {k: v for k, v in charts.items() if k == "NIFTY" or any(w.symbol == k for w in rows)}
@@ -320,6 +334,6 @@ def build_dashboard_html(ctx: dict, cfg: dict) -> str:
     live = {"url": cfg.get("live", {}).get("url", ""), "gen": ctx["generated"].isoformat(timespec="seconds"),
             "close": f"{data_day:%d %b}"}
     js = ("window.__APP=" + json.dumps(app, separators=(",", ":")) + ";window.__LIVE=" + json.dumps(live) + ";"
-          + JS + LIVE_JS)
+          + JS + start_js(ctx, cfg) + LIVE_JS)
     html = page("Dashboard", body, js, brand=brand, head_extra=head, active="index.html")
-    return html.replace("</style>", CSS + LIVE_CSS + "</style>", 1)
+    return html.replace("</style>", CSS + LIVE_CSS + BASKET_CSS + "</style>", 1)

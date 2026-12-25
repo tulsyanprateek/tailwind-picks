@@ -13,6 +13,7 @@ from datetime import date, timedelta
 import pandas as pd
 
 from screener import notify
+from screener.basket import build_basket
 from screener.checkin import (check_holdings, is_checkin_session, load_open_trades, make_pick,
                               load_brands, next_checkin, next_weekday, round_to_tick, why_stock)
 from screener.charts import index_payload, stock_payload
@@ -32,6 +33,15 @@ def _last_weekday_before(d: date) -> date:
     while d.weekday() >= 5:
         d -= timedelta(days=1)
     return d
+
+
+def last_complete_day(last_dates: pd.Series, min_share: float = 0.95) -> pd.Timestamp:
+    """The newest day that nearly every stock has a price for. Yahoo sometimes publishes a day
+    for only part of the list; ranking just those stocks would give the wrong Top 5."""
+    for d in sorted(last_dates.unique(), reverse=True):
+        if (last_dates >= d).mean() >= min_share:
+            return pd.Timestamp(d)
+    return pd.Timestamp(last_dates.mode().max())
 
 
 def main() -> int:
@@ -74,7 +84,7 @@ def run(cfg: dict, log) -> int:
 
     stock_prices = {s: df for s, df in res.prices.items() if s in uni_syms}
     last_dates = pd.Series({s: df.index[-1] for s, df in stock_prices.items()})
-    data_ts = last_dates.mode().max()
+    data_ts = last_complete_day(last_dates)
     stale = sorted(last_dates[last_dates < data_ts].index)
     for s in stale:
         notes.append(f"{s}: prices only up to {last_dates[s]:%d %b %Y}, left out of the ranking.")
@@ -202,9 +212,12 @@ def run(cfg: dict, log) -> int:
               "both": len(ranked_any), "top": min(keep_n, len(ranked_any)),
               "buy": len(picks) if regime_on else 0, "market_on": regime_on}
 
+    basket = build_basket(cfg)
+    if basket is None and cfg.get("basket", {}).get("enabled"):
+        notes.append("Safe Basket left out today: its prices could not be loaded.")
     ctx = {"generated": now_ist(), "data_date": data_day, "next_checkin": checkin_day,
            "checkin_next": checkin_next, "regime_on": regime_on, "backtest_status": status,
-           "picks": picks, "holdings": holdings, "next_in_line": next_in_line,
+           "picks": picks, "holdings": holdings, "next_in_line": next_in_line, "basket": basket,
            "skipped_quality": skipped, "watch_when_off": ranked_any[:5], "notes": notes,
            "phone_notes": phone_notes, "watch_why": watch_why, "charts": charts, "pick_map": pick_map, "funnel": funnel,
            "top_list": list(enumerate(ranked[:cfg["portfolio"]["keep_if_rank_within"]], 1))}
@@ -212,9 +225,11 @@ def run(cfg: dict, log) -> int:
     (out_dir / "candidates.json").write_text(candidates_json(ctx), encoding="utf-8")
     tickers = {"NIFTY": cfg["prices"]["benchmark_symbol"]}
     tickers.update({w.symbol: yahoo_ticker(w.symbol, cfg) for w in watch_why})
+    if basket:
+        tickers.update({f["symbol"]: yahoo_ticker(f["symbol"], cfg) for f in basket.items})
     (out_dir / "watch.json").write_text(json.dumps(
         {"page_generated": ctx["generated"].isoformat(timespec="seconds"), "tickers": tickers}), encoding="utf-8")
-    (out_dir / "how.html").write_text(build_how_html(cfg, status, charts.get("NIFTY"), funnel), encoding="utf-8")
+    (out_dir / "how.html").write_text(build_how_html(cfg, status, charts.get("NIFTY"), funnel, basket), encoding="utf-8")
     (out_dir / "index.html").write_text((out_dir / "report.html").read_text(encoding="utf-8"), encoding="utf-8")
     text = phone_message(ctx)
     log.info("Phone message:\n%s", text)

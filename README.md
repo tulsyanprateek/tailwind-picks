@@ -10,6 +10,12 @@ AI at runtime.
 
 **No method wins every trade. This is a screening tool, not investment advice.**
 
+## Safe Basket
+
+For spare money on any day, also when the market is weak: 20% NIFTYBEES, 20% GOLDBEES, 60% LIQUIDCASE,
+reset to that mix once a year. Settings are under `basket` in `config.yaml` (update `fd_rate_pct` when
+FD rates change). It is low risk, not zero risk, and it is not guaranteed to beat an FD.
+
 ## Setup
 
 You need Python 3.11 or newer.

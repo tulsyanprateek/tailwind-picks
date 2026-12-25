@@ -36,7 +36,8 @@ function apply(){var q=last.quotes||{};
  document.querySelectorAll('[data-lp]').forEach(function(e){var x=q[e.dataset.lp];if(!x)return;var v=num(x.price,+e.dataset.d,e.dataset.s);
   if(e.textContent!==v){e.textContent=v;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}});
  document.querySelectorAll('[data-lc]').forEach(function(e){var x=q[e.dataset.lc];if(!x||x.chg==null)return;
-  e.textContent=(x.chg>=0?'+':'')+x.chg.toFixed(+e.dataset.d)+'%';e.classList.toggle('up',x.chg>=0);e.classList.toggle('dn',x.chg<0)});}
+  e.textContent=(x.chg>=0?'+':'')+x.chg.toFixed(+e.dataset.d)+'%';e.classList.toggle('up',x.chg>=0);e.classList.toggle('dn',x.chg<0)});
+ window.dispatchEvent(new CustomEvent('tp-live',{detail:{q:q,t:last.as_of}}));}
 function load(){if(!C.url){failed=true;paint();return}
  fetch(C.url+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   last=j;failed=false;apply();paint();

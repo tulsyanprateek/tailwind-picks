@@ -136,6 +136,22 @@ portfolio:
   # the two were about equal (22% vs 24% a year), so 5 stocks without a limit is kept.
   max_per_sector:
 
+# Safe Basket: a low-risk mix that can be bought on any day, also when the market is weak.
+# The mix was chosen on prices up to 2020 only (best chance of beating an FD over 3 years while
+# never falling 10%), then checked once on 2021 onwards. It is NOT guaranteed to beat an FD.
+basket:
+  enabled: true
+  # First full year after the 2008 crash. Starting at the bottom of the crash flatters the result.
+  history_start: "2010-01-01"
+  # Fixed deposit rate to compare with: SBI, 1 to under 2 years, from 15 Dec 2026. Update when it changes.
+  fd_rate_pct: 6.5
+  rebalance_cost_pct: 0.15    # charges and price difference when the mix is reset once a year
+  funds:                      # weights must add up to 100
+    - {symbol: NIFTYBEES, name: "50 biggest companies", weight_pct: 20}
+    - {symbol: GOLDBEES, name: "Gold", weight_pct: 20}
+    # Started in 2024, so the past figures assume a fixed yearly return for it.
+    - {symbol: LIQUIDCASE, name: "Works like a savings account", weight_pct: 60, assumed_return_pct: 5}
+
 trade:
   # Buy with a CNC limit order at the last close + 2%. If the stock opens higher and never
   # comes back to the limit that day, the order does not fill (do not chase).

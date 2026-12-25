@@ -57,7 +57,7 @@ FOOTER = ("Screening tool for personal use. Not investment advice. "
 
 DISCLAIMER = ("Tailwind Picks is a free personal experiment. Not investment advice and not a "
               "recommendation to buy or sell. The author is not registered with SEBI as an investment "
-              "adviser or research analyst. Stocks can lose money; past results do not guarantee future "
+              "adviser or research analyst. Stocks and funds can lose money; past results do not guarantee future "
               "returns. Do your own research or ask a SEBI-registered adviser.")
 
 BRAND_CSS = """

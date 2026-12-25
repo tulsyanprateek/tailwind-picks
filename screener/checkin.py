@@ -266,7 +266,7 @@ def make_pick(sym: str, rank: int, p: Panels, i: int, universe: pd.DataFrame, cf
 def order_sheet(pk: Pick, cfg: dict) -> str:
     lines = [f"{pk.symbol} (NSE)",
              f"1. BUY  CNC  LIMIT  Qty {pk.qty}  Price {pk.limit:.2f}",
-             "   (Place before 9:15 am on check-in day. If it does not fill that day, do not chase.)"]
+             "   (For the next trading day only. If it does not fill that day, do not chase.)"]
     if pk.target is None:
         lines.append(f"2. GTT single, SELL, Qty {pk.qty}: trigger {pk.stop:.2f}, limit {pk.gtt_stop_limit:.2f}")
     else:

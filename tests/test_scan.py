@@ -85,3 +85,76 @@ def test_report_has_no_failed_banner_when_backtest_passed(cfg):
     html = build_report_html(_ctx(ok), cfg)
     assert FAILED_BANNER not in html
     assert "Not investment advice" in html
+
+
+# ------------------------------------------------------------------- Safe Basket
+
+def _basket():
+    from screener.basket import Basket
+    items = [{"symbol": "NIFTYBEES", "name": "50 biggest companies", "weight": 20, "price": 290.0},
+             {"symbol": "GOLDBEES", "name": "Gold", "weight": 20, "price": 100.0},
+             {"symbol": "LIQUIDCASE", "name": "Works like a savings account", "weight": 60, "price": 120.0}]
+    return Basket(items, {"since": 2010, "cagr": 7.7, "max_dd": -8.2, "last_year": 1.0, "beat_fd_1y": 69.0,
+                          "beat_fd_3y": 68.0, "worst_1y": -1.5, "worst_3y": 10.3})
+
+
+PASSED = {"passed": True, "reasons": [], "oos_expectancy_inr": 2300.0}
+
+
+def test_basket_weights_add_up_to_100(cfg):
+    assert sum(f["weight_pct"] for f in cfg["basket"]["funds"]) == 100
+
+
+def test_basket_simulation_and_summary():
+    from screener.basket import simulate, summarise
+    idx = pd.bdate_range("2020-01-01", periods=1100)
+    g = pd.DataFrame({"A": 0.0, "B": 0.0}, index=idx)
+    s = simulate(g, {"A": 0.5, "B": 0.5}, 0.15)
+    assert s.iloc[-1] == pytest.approx(1.0)              # nothing moved, so nothing was traded
+    out = summarise(s, 6.5)
+    assert out["beat_fd_3y"] == 0 and out["max_dd"] == 0
+    g["A"] = 0.001
+    assert simulate(g, {"A": 0.5, "B": 0.5}, 0.15).iloc[-1] < simulate(g, {"A": 0.5, "B": 0.5}, 0.0).iloc[-1]
+
+
+def test_basket_past_figures_do_not_use_wrong_prices():
+    from screener.basket import drop_bad_ticks
+    c = pd.Series(100.0, index=pd.bdate_range("2024-01-01", periods=60))
+    c.iloc[30] = 1000.0
+    assert len(drop_bad_ticks(c)) == 59 and drop_bad_ticks(c).max() == 100
+
+
+def test_weak_market_offers_only_the_basket(cfg):
+    ctx = {**_ctx(PASSED), "regime_on": False, "basket": _basket()}
+    html = build_report_html(ctx, cfg)
+    assert "Safe Basket only today" in html and "Feel like buying a stock?" in html
+    assert 'id="today"' not in html
+    assert "Sell them on Mon 16 Nov" in html
+    assert "not guaranteed to beat an FD" in html
+    assert ">68 units<" in html and ">200 units<" in html and ">500 units<" in html   # for 1,00,000
+
+
+def test_failed_test_never_offers_stocks(cfg):
+    html = build_report_html({**_ctx({**PASSED, "passed": False}), "basket": _basket()}, cfg)
+    assert "Do not buy the stocks" in html and 'id="today"' not in html and "2. Top 5 stocks" not in html
+
+
+def test_page_still_works_without_the_basket(cfg):
+    html = build_report_html({**_ctx(PASSED), "regime_on": False, "basket": None}, cfg)
+    assert "Don&#x27;t buy stocks now" in html and "How to buy and keep it" not in html
+
+
+def test_basket_failure_does_not_stop_the_report(cfg, monkeypatch):
+    from screener import basket
+
+    def boom(*a, **k):
+        raise RuntimeError("no internet")
+    monkeypatch.setattr(basket, "update_symbol", boom)
+    assert basket.build_basket(cfg) is None
+
+
+def test_half_published_day_is_not_used_for_ranking():
+    from scan import last_complete_day
+    d23, d24 = pd.Timestamp("2026-12-23"), pd.Timestamp("2026-12-24")
+    assert last_complete_day(pd.Series([d24] * 77 + [d23] * 22)) == d23
+    assert last_complete_day(pd.Series([d24] * 97 + [d23] * 2)) == d24

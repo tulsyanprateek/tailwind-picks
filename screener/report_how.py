@@ -71,7 +71,8 @@ INDICATORS = [
 ]
 
 
-def build_how_html(cfg: dict, status: dict | None, nifty_chart: dict | None, funnel: dict | None = None) -> str:
+def build_how_html(cfg: dict, status: dict | None, nifty_chart: dict | None, funnel: dict | None = None,
+                   basket=None) -> str:
     p, t = cfg["portfolio"], cfg["trade"]
     n_hold, keep = p["holdings"], p["keep_if_rank_within"]
     stop = f"{t['stop_pct']:g}%" if t.get("stop_mode") == "percent" else "2 x ATR"
@@ -135,13 +136,31 @@ def build_how_html(cfg: dict, status: dict | None, nifty_chart: dict | None, fun
                 f'<div><b class="neg">{pct(sm.get("full_max_dd_pct"), 0)}</b><span>worst fall from a peak '
                 f'(Nifty 50: {pct(sm.get("nifty_full_max_dd_pct"), 0)})</span></div></div>')
 
+    basket_html = basket_toc = ""
+    if basket:
+        b, s = cfg["basket"], basket.stats
+        fixed = next((f for f in b["funds"] if f.get("assumed_return_pct")), None)
+        mix = ", ".join(f"{f['weight']:g}% {f['symbol']} ({f['name'][0].lower() + f['name'][1:]})" for f in basket.items)
+        assumed = (f" {fixed['symbol']} is new, so the test assumes it earned {fixed['assumed_return_pct']:g}% every year."
+                   if fixed else "")
+        basket_toc = '<a href="#basket">Safe Basket</a>'
+        basket_html = f"""<div class="h2" id="basket">The Safe Basket</div>
+<div class="pp"><p><b>What it is:</b> {esc(mix)}. For spare money on any day, also when the market is weak.</p>
+<p><b>Why three parts:</b> shares and gold often fall at different times, and the biggest part barely moves. So the whole basket
+falls much less than shares alone.</p>
+<p><b>Past results since {s["since"]}:</b> {pct(s["cagr"], 1, signed=True)} in an average year, worst fall {pct(s["max_dd"], 0)}.
+The worst 1-year period ended at {pct(s["worst_1y"], 1, signed=True)}. It beat a {b["fd_rate_pct"]:g}% FD in {s["beat_fd_1y"]:.0f}% of 1-year
+periods and {s["beat_fd_3y"]:.0f}% of 3-year periods, so in the others an FD did better.</p>
+<p><b>What the test leaves out:</b> tax.{esc(assumed)} Gold rose a lot in these years, which helped, and it may not repeat.</p>
+<p><b>How the mix was chosen:</b> on prices up to 2020 only, then checked once on the years after.</p>
+<p><b>Not a deposit:</b> unlike an FD, nobody guarantees your money or the return.</p></div>"""
     body = f"""<div class="hwrap">
 <div class="hero2"><h1>How Tailwind Picks works</h1>
 <p class="lead">A rule-based way to own the strongest Nifty 100 stocks, only while the market is healthy. Every number on the
 dashboard comes from the rules below.</p>
 <div class="toc"><a href="#philosophy">Philosophy</a><a href="#radar">How stocks get on the radar</a><a href="#indicators">Indicators</a>
 <a href="#averages">50 and 200-day averages</a><a href="#signals">Signals</a><a href="#interval">Why every 15 days</a>
-<a href="#plan">Buy, stop loss, target</a><a href="#results">Past results</a></div></div>
+<a href="#plan">Buy, stop loss, target</a>{basket_toc}<a href="#results">Past results</a></div></div>
 
 <div class="h2" id="philosophy">The philosophy</div>
 <div class="grid2">{phil}</div>
@@ -172,15 +191,19 @@ prices often react around them, which makes them more reliable than unusual sett
 <div class="pp"><p>We tested different check-in intervals on 2014 to 2020 only, each with different calendar dates. The less often
 you check, the more the result depends on lucky or unlucky dates: checking every 3 months gave anything from a weak to a great
 return depending only on which months were chosen. Every 2 weeks gave steady results with fewer trades than weekly, so that is what
-the radar uses.</p></div>
+the radar uses.</p>
+<p><b>Have money on another day?</b> You can buy the Top {n_hold} on any day the market is strong. We tried five other pairs of dates
+and no pair was clearly best. Selling still happens only on check-in days or at the stop loss.</p></div>
 {iv_html}
 
 <div class="h2" id="plan">Buy price, stop loss and target</div>
-<div class="pp"><p><b>Buy up to:</b> last close + {t['max_gap_pct']}%, as a limit order before 9:15 am. If it opens higher and never
+<div class="pp"><p><b>Buy up to:</b> last close + {t['max_gap_pct']}%, as a limit order. If it opens higher and never
 comes back, skip it.</p>
 <p><b>Stop loss:</b> {stop} below your buy price, set once as a GTT order on Kite.</p>
 <p><b>Target:</b> {aim}, the typical winning trade in the test. A guide only: winners are kept while they stay in the Top {keep}.</p>
 <p><b>Sell everything</b> when the market turns weak on a check-in day.</p></div>
+
+{basket_html}
 
 <div class="h2" id="results">Did it work in the past?</div>
 <p class="muted">12 years of real prices, all Zerodha charges included, starting with ₹1,00,000.</p>
