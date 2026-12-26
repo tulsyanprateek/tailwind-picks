@@ -9,7 +9,7 @@ import pandas as pd
 from .utils import inr
 
 CSS = """
-:root{--bg:#000000;--panel:#0b0d12;--panel2:#13161d;--line:#1d222c;--text:#e6e9f0;--muted:#8a94a7;
+:root{--bg:#000000;--panel:#121214;--panel2:#1C1C20;--line:#2A2A30;--text:#ECE8E1;--muted:#A3A3AE;
 --green:#22c55e;--green-bg:rgba(34,197,94,.12);--red:#ef4444;--red-bg:rgba(239,68,68,.12);--amber:#f5b942;
 --amber-bg:rgba(245,185,66,.12);--blue:#3b82f6;--violet:#a78bfa;--grey:#7d8696}
 *{box-sizing:border-box}
@@ -69,9 +69,9 @@ background:conic-gradient(from 200deg,#60a5fa,#a78bfa,#34d399,#60a5fa);box-shado
 .bname{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;line-height:1.1}.btag{font-size:11.5px;color:var(--muted)}
 .exp{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;
 color:#fbbf24;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.25);white-space:nowrap}
-.nav{display:flex;gap:4px;margin:0 0 12px;padding:4px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-.nav a{flex:1;text-align:center;font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:none;padding:8px 6px;border-radius:10px}
-.nav a.on{color:#fff;background:var(--panel2);box-shadow:inset 0 -2px 0 var(--blue)}
+.nav{display:flex;gap:4px;margin:0 0 16px;padding:4px;border-radius:999px;background:var(--panel)}
+.nav a{flex:1 1 auto;white-space:nowrap;text-align:center;font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px}
+.nav a.on{color:#FBD38A;background:#3A2C10}
 .disc{font-size:12px;color:#c9b98a;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.16);
 border-radius:12px;padding:10px 12px;margin:0 0 10px}
 """
@@ -95,7 +95,7 @@ LOGO_SVG = ('<svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
 FAVICON = ("data:image/svg+xml," + LOGO_SVG.replace('width="36" height="36" aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"')
            .replace("#", "%23").replace('"', "'").replace("<", "%3C").replace(">", "%3E"))
 
-NAV = [("index.html", "Dashboard"), ("how.html", "How it works"), ("backtest.html", "12-year test")]
+NAV = [("index.html", "My plan"), ("charts.html", "Charts"), ("how.html", "How it works"), ("backtest.html", "Past test")]
 
 
 def page(title: str, body: str, extra_js: str = "", brand: tuple[str, str] | None = None,

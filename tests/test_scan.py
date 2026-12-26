@@ -131,17 +131,18 @@ def test_weak_market_offers_only_the_basket(cfg):
     assert 'id="today"' not in html
     assert "Sell them on Mon 16 Nov" in html
     assert "not guaranteed to beat an FD" in html
-    assert ">68 units<" in html and ">200 units<" in html and ">500 units<" in html   # for 1,00,000
+    assert '"stocksOk":false' in html and '"stocks":[]' in html      # no stock reaches the page
+    assert '"s":"LIQUIDCASE"' in html
 
 
 def test_failed_test_never_offers_stocks(cfg):
     html = build_report_html({**_ctx({**PASSED, "passed": False}), "basket": _basket()}, cfg)
-    assert "Do not buy the stocks" in html and 'id="today"' not in html and "2. Top 5 stocks" not in html
+    assert "Do not buy the stocks" in html and 'id="today"' not in html and '"stocks":[]' in html
 
 
 def test_page_still_works_without_the_basket(cfg):
     html = build_report_html({**_ctx(PASSED), "regime_on": False, "basket": None}, cfg)
-    assert "Don&#x27;t buy stocks now" in html and "How to buy and keep it" not in html
+    assert "Don&#x27;t buy stocks now" in html and 'id="mS"' not in html
 
 
 def test_basket_failure_does_not_stop_the_report(cfg, monkeypatch):
@@ -158,3 +159,28 @@ def test_half_published_day_is_not_used_for_ranking():
     d23, d24 = pd.Timestamp("2026-12-23"), pd.Timestamp("2026-12-24")
     assert last_complete_day(pd.Series([d24] * 77 + [d23] * 22)) == d23
     assert last_complete_day(pd.Series([d24] * 97 + [d23] * 2)) == d24
+
+
+def _why(sym="AAA", close=100.0):
+    from types import SimpleNamespace
+    return SimpleNamespace(symbol=sym, company=sym + " Ltd", brands=["Soap </script>"], logo="",
+                           levels={"buy": 102.0, "stop": 85.0, "gtt": 84.15, "close": close, "aim": 125.4})
+
+
+def test_strong_market_plan_has_buy_stop_and_target(cfg):
+    import json
+    import re
+    ctx = {**_ctx(PASSED), "basket": _basket(), "watch_why": [_why(s) for s in "ABCDEFG"]}
+    html = build_report_html(ctx, cfg)
+    assert 'id="today"' in html and "Show me how to buy" in html
+    raw = re.search(r"window.__PLAN=(.*?);window.__LIVE", html, re.S).group(1)
+    assert "</script>" not in raw
+    plan = json.loads(raw)
+    assert plan["stocksOk"] and len(plan["stocks"]) == 5                # only the top 5 are for buying
+    assert {"max", "stop", "gtt", "aim"} <= set(plan["stocks"][0])
+    assert "—" not in html
+
+
+def test_checkin_eve_says_what_to_do_and_when_to_come_back(cfg):
+    html = build_report_html({**_ctx(PASSED), "checkin_next": True, "watch_why": [_why()]}, cfg)
+    assert "Check-in on Mon 16 Nov" in html and "until Tue 1 Dec" in html

@@ -157,7 +157,7 @@ periods and {s["beat_fd_3y"]:.0f}% of 3-year periods, so in the others an FD did
     body = f"""<div class="hwrap">
 <div class="hero2"><h1>How Tailwind Picks works</h1>
 <p class="lead">A rule-based way to own the strongest Nifty 100 stocks, only while the market is healthy. Every number on the
-dashboard comes from the rules below.</p>
+other pages comes from the rules below.</p>
 <div class="toc"><a href="#philosophy">Philosophy</a><a href="#radar">How stocks get on the radar</a><a href="#indicators">Indicators</a>
 <a href="#averages">50 and 200-day averages</a><a href="#signals">Signals</a><a href="#interval">Why every 15 days</a>
 <a href="#plan">Buy, stop loss, target</a>{basket_toc}<a href="#results">Past results</a></div></div>
@@ -171,7 +171,7 @@ dashboard comes from the rules below.</p>
 
 <div class="h2" id="indicators">The technical indicators</div>
 <p class="muted">Blue tags are the tested rules that decide what to buy and sell. Purple tags are popular indicators shown as a
-second opinion, so you can cross-check each stock on the dashboard (Indicators tab). They don't change the picks, because adding
+second opinion, so you can cross-check each stock on the Charts page. They don't change the picks, because adding
 untested rules to a tested method makes it less reliable, not more.</p>
 <div class="grid2">{inds}</div>
 

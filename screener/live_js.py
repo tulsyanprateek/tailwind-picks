@@ -31,7 +31,8 @@ function paint(){var now=new Date();box.className='fresh';
  if(marketOpen(now)){if(age<=20*60000){box.classList.add('live');A.textContent='LIVE · prices from '+fmtT(t)+' ('+ago(age)+')'}
   else{box.classList.add('old');A.textContent='No new prices since '+fmtD(t)+', '+fmtT(t)+' (market holiday or delay)'}}
  else if(t>=new Date(lastClose(now).getTime()-20*60000)){box.classList.add('closed');A.textContent='Market closed · final prices of '+fmtD(t)}
- else{box.classList.add('old');A.textContent='Prices may be old · last update '+fmtD(t)+', '+fmtT(t)}}
+ // The last weekday may have been a holiday, so only call prices old after four days.
+ else{box.classList.add(age>4*864e5?'old':'closed');A.textContent=(age>4*864e5?'Prices may be old · last update ':'Latest prices: ')+fmtD(t)+', '+fmtT(t)}}
 function apply(){var q=last.quotes||{};
  document.querySelectorAll('[data-lp]').forEach(function(e){var x=q[e.dataset.lp];if(!x)return;var v=num(x.price,+e.dataset.d,e.dataset.s);
   if(e.textContent!==v){e.textContent=v;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}});

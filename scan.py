@@ -20,6 +20,7 @@ from screener.charts import index_payload, stock_payload
 from screener.confirm import second_opinion
 from screener.profiles import get_logo, get_profile
 from screener.config import load_config
+from screener.dashboard import build_charts_html
 from screener.data import load_prices, load_universe, yahoo_ticker
 from screener.fundamentals import evaluate, load_fundamentals, load_results_calendar
 from screener.report_how import build_how_html
@@ -178,7 +179,7 @@ def run(cfg: dict, log) -> int:
         if pick is None:
             pick = make_pick(sym, rank, panels, i, universe, cfg, fund or evaluate(sym, "", None, cfg),
                              res_cal, today, budget)
-        w.levels = {"buy": pick.limit, "stop": pick.stop, "qty": pick.qty, "amount": pick.qty * pick.last_close,
+        w.levels = {"buy": pick.limit, "stop": pick.stop, "gtt": pick.gtt_stop_limit, "qty": pick.qty, "amount": pick.qty * pick.last_close,
                     "close": pick.last_close, "stop_pct": pick.stop_pct,
                     "aim": round_to_tick(pick.last_close * (1 + aim_pct / 100), "nearest") if aim_pct else None,
                     "aim_pct": aim_pct}
@@ -222,6 +223,7 @@ def run(cfg: dict, log) -> int:
            "phone_notes": phone_notes, "watch_why": watch_why, "charts": charts, "pick_map": pick_map, "funnel": funnel,
            "top_list": list(enumerate(ranked[:cfg["portfolio"]["keep_if_rank_within"]], 1))}
     (out_dir / "report.html").write_text(build_report_html(ctx, cfg), encoding="utf-8")
+    (out_dir / "charts.html").write_text(build_charts_html(ctx, cfg), encoding="utf-8")
     (out_dir / "candidates.json").write_text(candidates_json(ctx), encoding="utf-8")
     tickers = {"NIFTY": cfg["prices"]["benchmark_symbol"]}
     tickers.update({w.symbol: yahoo_ticker(w.symbol, cfg) for w in watch_why})

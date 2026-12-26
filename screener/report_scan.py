@@ -4,13 +4,14 @@ from __future__ import annotations
 import json
 
 from .checkin import HoldingCheck, Pick
-from .dashboard import build_dashboard_html
+from .plan import FAILED_BANNER, build_plan_html
 
-FAILED_BANNER = "STRATEGY FAILED OUT OF SAMPLE"
+__all__ = ["FAILED_BANNER", "build_report_html", "phone_message", "candidates_json"]
+
 
 def build_report_html(ctx: dict, cfg: dict) -> str:
-    """The dashboard page (index.html / report.html)."""
-    return build_dashboard_html(ctx, cfg)
+    """My plan, the first page (index.html / report.html)."""
+    return build_plan_html(ctx, cfg)
 
 
 def phone_message(ctx: dict) -> str:
