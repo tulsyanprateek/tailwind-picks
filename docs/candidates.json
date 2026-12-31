@@ -1,7 +1,7 @@
 {
-  "data_date": "2026-12-30",
+  "data_date": "2026-12-31",
   "next_checkin": "2027-01-01",
-  "checkin_next_session": false,
+  "checkin_next_session": true,
   "market_filter_on": true,
   "backtest_passed": true,
   "picks": [
@@ -10,39 +10,15 @@
       "company": "Divi's Laboratories Ltd.",
       "rank": 1,
       "qty": 1,
-      "limit_price": 13555.0,
-      "stop_loss": 11296.0,
-      "gtt_stop_limit": 11183.0,
+      "limit_price": 13341.0,
+      "stop_loss": 11118.0,
+      "gtt_stop_limit": 11006.0,
       "target": null,
-      "last_close": 13290.0,
-      "position_value": 13290.0,
-      "loss_if_stopped": 1994.0,
-      "round_trip_cost": 72.08,
+      "last_close": 13080.0,
+      "position_value": 13080.0,
+      "loss_if_stopped": 1962.0,
+      "round_trip_cost": 71.19,
       "momentum_percentile": 100.0,
-      "fundamentals": "N/A",
-      "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
-      "results": "Check results date on Kite",
-      "filters": {
-        "Nifty 50 uptrend (market filter)": true,
-        "Stock in a healthy uptrend (trend template)": true,
-        "Momentum in the top 30%": true,
-        "Quality filter: N/A": false
-      }
-    },
-    {
-      "symbol": "ETERNAL",
-      "company": "Eternal Ltd.",
-      "rank": 2,
-      "qty": 47,
-      "limit_price": 421.75,
-      "stop_loss": 351.45,
-      "gtt_stop_limit": 347.9,
-      "target": null,
-      "last_close": 413.5,
-      "position_value": 19434.5,
-      "loss_if_stopped": 2916.35,
-      "round_trip_cost": 98.04,
-      "momentum_percentile": 99.0,
       "fundamentals": "N/A",
       "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
       "results": "Check results date on Kite",
@@ -56,16 +32,40 @@
     {
       "symbol": "BOSCHLTD",
       "company": "Bosch Ltd.",
-      "rank": 3,
+      "rank": 2,
       "qty": 6,
-      "limit_price": 2861.1,
-      "stop_loss": 2384.2,
-      "gtt_stop_limit": 2360.3,
+      "limit_price": 2912.1,
+      "stop_loss": 2426.8,
+      "gtt_stop_limit": 2402.5,
       "target": null,
-      "last_close": 2805.0,
-      "position_value": 16830.0,
-      "loss_if_stopped": 2524.8,
-      "round_trip_cost": 87.03,
+      "last_close": 2855.0,
+      "position_value": 17130.0,
+      "loss_if_stopped": 2569.2,
+      "round_trip_cost": 88.3,
+      "momentum_percentile": 99.0,
+      "fundamentals": "N/A",
+      "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
+      "results": "Check results date on Kite",
+      "filters": {
+        "Nifty 50 uptrend (market filter)": true,
+        "Stock in a healthy uptrend (trend template)": true,
+        "Momentum in the top 30%": true,
+        "Quality filter: N/A": false
+      }
+    },
+    {
+      "symbol": "ETERNAL",
+      "company": "Eternal Ltd.",
+      "rank": 3,
+      "qty": 47,
+      "limit_price": 425.3,
+      "stop_loss": 354.45,
+      "gtt_stop_limit": 350.9,
+      "target": null,
+      "last_close": 417.0,
+      "position_value": 19599.0,
+      "loss_if_stopped": 2939.85,
+      "round_trip_cost": 98.73,
       "momentum_percentile": 98.0,
       "fundamentals": "N/A",
       "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
@@ -82,14 +82,14 @@
       "company": "BSE Ltd.",
       "rank": 4,
       "qty": 4,
-      "limit_price": 4045.3,
-      "stop_loss": 3371.1,
-      "gtt_stop_limit": 3337.3,
+      "limit_price": 4232.8,
+      "stop_loss": 3527.4,
+      "gtt_stop_limit": 3492.1,
       "target": null,
-      "last_close": 3966.0,
-      "position_value": 15864.0,
-      "loss_if_stopped": 2379.6,
-      "round_trip_cost": 82.95,
+      "last_close": 4149.89990234375,
+      "position_value": 16599.6,
+      "loss_if_stopped": 2490.0,
+      "round_trip_cost": 86.06,
       "momentum_percentile": 97.0,
       "fundamentals": "N/A",
       "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
@@ -102,18 +102,18 @@
       }
     },
     {
-      "symbol": "HAL",
-      "company": "Hindustan Aeronautics Ltd.",
+      "symbol": "ZYDUSLIFE",
+      "company": "Zydus Lifesciences Ltd.",
       "rank": 5,
-      "qty": 3,
-      "limit_price": 5352.0,
-      "stop_loss": 4460.4,
-      "gtt_stop_limit": 4415.7,
+      "qty": 15,
+      "limit_price": 1321.9,
+      "stop_loss": 1101.6,
+      "gtt_stop_limit": 1090.5,
       "target": null,
-      "last_close": 5247.5,
-      "position_value": 15742.5,
-      "loss_if_stopped": 2361.3,
-      "round_trip_cost": 82.44,
+      "last_close": 1296.0,
+      "position_value": 19440.0,
+      "loss_if_stopped": 2916.0,
+      "round_trip_cost": 98.06,
       "momentum_percentile": 96.0,
       "fundamentals": "N/A",
       "fundamentals_summary": "Fundamentals N/A (not in your Screener export). Check before buying.",
@@ -130,27 +130,27 @@
   "next_in_line": [
     {
       "rank": 6,
-      "symbol": "ZYDUSLIFE"
+      "symbol": "HAL"
     },
     {
       "rank": 7,
-      "symbol": "KOTAKBANK"
-    },
-    {
-      "rank": 8,
       "symbol": "PNB"
     },
     {
+      "rank": 8,
+      "symbol": "KOTAKBANK"
+    },
+    {
       "rank": 9,
-      "symbol": "SOLARINDS"
+      "symbol": "TECHM"
     },
     {
       "rank": 10,
-      "symbol": "DLF"
+      "symbol": "ICICIBANK"
     }
   ],
   "notes": [
-    "VAML: only 136 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
+    "VAML: only 137 sessions of history (since 2026-06-15), skipped (needs about a year of prices).",
     "No fundamentals file (fundamentals.csv). The quality filter was not applied: every stock shows fundamentals N/A.",
     "No data/results_calendar.csv: check each stock's results date on Kite before buying."
   ]
